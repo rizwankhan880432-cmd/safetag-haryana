@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeTag Haryana | Admin Dashboard</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--teal:#12a89b;--bg:#f3f6fa;--ink:#182536;--muted:#718096;--line:#e5ebf2;--white:#fff;--red:#d94b4b;--amber:#c88718;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(115deg,#10243a,#174b70);color:white;padding:22px max(22px,calc((100% - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:#fff;color:#1769aa;display:grid;place-items:center;font-size:23px;font-weight:900}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:#c6d9e8;font-size:12px}.topright{font-size:12px;color:#d4e4ef;text-align:right}
+.wrap{max-width:1200px;margin:26px auto;padding:0 22px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}.welcome h2{margin:0;font-size:25px}.welcome p{color:var(--muted);margin:5px 0 0}.actions{display:flex;gap:9px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:650;cursor:pointer;font-size:13px}.primary{background:var(--blue);color:white}.secondary{background:#e8f1f8;color:#185b8b}.plain{background:white;border:1px solid var(--line);color:#435267}.danger{background:#fff0f0;color:#b43e3e}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 3px 12px #17324d08}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.stat strong{display:block;font-size:29px;margin-top:8px}.stat small{color:var(--muted)}.bubble{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#edf5fb;font-size:17px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px #17324d08;margin-bottom:18px;overflow:hidden}.panelhead{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panelhead h3{margin:0;font-size:16px}.panelhead p{margin:3px 0 0;color:var(--muted);font-size:12px}.filters{display:flex;gap:8px;flex-wrap:wrap;padding:13px 18px}.filters input,.filters select,input,select,textarea{font:inherit;border:1px solid #dce4ec;border-radius:8px;padding:10px;background:white;color:var(--ink)}.filters input{min-width:210px;flex:1}.filters select{min-width:140px}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:#7a8796;font-size:11px;text-transform:uppercase;letter-spacing:.04em;background:#fafbfd;padding:12px 16px}td{padding:13px 16px;border-top:1px solid #edf1f5;vertical-align:middle}tbody tr:hover{background:#fbfdff}.asset{font-weight:700}.sub{font-size:11px;color:var(--muted);margin-top:3px}.pill{display:inline-block;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:750}.working{background:#e7f6ef;color:#14734e}.due{background:#fff5df;color:#9b6810}.overdue{background:#ffeded;color:#b63e3e}.inactive{background:#edf0f4;color:#596579}.rowbtn{padding:6px 9px;font-size:11px;margin:2px}
+.history{padding:15px 19px}.historyitem{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eff2f5}.historyitem:last-child{border:0}.dot{width:9px;height:9px;background:var(--teal);border-radius:50%;margin-top:5px;flex:none}.historyitem strong{font-size:12px}.historyitem p{margin:2px 0 0;color:var(--muted);font-size:12px}
+footer{color:#8491a0;text-align:center;font-size:11px;padding:8px 0 28px}.note{background:#fff9e9;border:1px solid #f1dfb2;color:#795d22;padding:12px 15px;border-radius:10px;margin-bottom:17px;font-size:12px}
+.modalback{display:none;position:fixed;inset:0;background:#0c1d2eb8;z-index:10;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{background:white;border-radius:15px;width:min(600px,100%);max-height:90vh;overflow:auto;padding:21px}.modal h3{margin:0 0 14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;font-weight:650;color:#566477}.field input,.field select,.field textarea{width:100%}.field.full{grid-column:1/-1}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.empty{text-align:center;padding:30px;color:var(--muted)}.demo-tag{background:#e5f2fb;color:#1c6394;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:750}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.welcome{align-items:flex-start;flex-direction:column}.tablewrap{overflow-x:auto}table{min-width:760px}}
+@media(max-width:480px){header{padding:16px}.topright{display:none}.wrap{padding:0 13px;margin:18px auto}.cards{gap:9px}.stat{padding:13px}.stat strong{font-size:24px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.panelhead{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✓</div><div><h1>SafeTag Haryana</h1><p>Smarter records. Safer management.</p></div></div><div class="topright">ASSET SAFETY RECORD SYSTEM<br>ADMIN DEMO • HARYANA</div></header>
+<main class="wrap">
+ <div class="welcome"><div><h2>Admin Dashboard</h2><p>Fire-safety equipment records at a glance.</p></div><div class="actions"><span class="demo-tag">● DEMO DATA</span><button class="secondary" onclick="exportCSV()">↓ Export CSV</button><button class="primary" onclick="openAdd()">＋ Add equipment</button></div></div>
+ <div class="note"><b>Prototype notice:</b> This dashboard demonstrates record management only. It does not inspect equipment, confirm physical condition, certify safety, or send real reminders. Sample entries below are fictional demo data.</div>
+ <section class="cards">
+  <div class="stat"><div class="stat-top">TOTAL EQUIPMENT <span class="bubble">▦</span></div><strong id="total">0</strong><small>Registered demo assets</small></div>
+  <div class="stat"><div class="stat-top">WORKING <span class="bubble">✓</span></div><strong id="working" style="color:var(--green)">0</strong><small>Latest record says working</small></div>
+  <div class="stat"><div class="stat-top">DUE SOON <span class="bubble">◷</span></div><strong id="due" style="color:var(--amber)">0</strong><small>Review date within 30 days</small></div>
+  <div class="stat"><div class="stat-top">OVERDUE <span class="bubble">!</span></div><strong id="overdue" style="color:var(--red)">0</strong><small>Review date has passed</small></div>
+ </section>
+ <section class="panel"><div class="panelhead"><div><h3>Equipment register</h3><p>Search, filter and manage sample asset records</p></div><button class="plain" onclick="resetDemo()">↺ Reset demo data</button></div>
+ <div class="filters"><input id="search" placeholder="Search ID, equipment or location…" oninput="render()"><select id="statusFilter" onchange="render()"><option value="all">All statuses</option><option value="Working">Working</option><option value="Due Soon">Due soon</option><option value="Overdue">Overdue</option></select><select id="typeFilter" onchange="render()"><option value="all">All equipment</option><option>Fire Extinguisher</option><option>Fire Alarm</option><option>Fire Hose Reel</option><option>Emergency Light</option></select></div>
+ <div class="tablewrap"><table><thead><tr><th>Asset</th><th>Location</th><th>Last inspection</th><th>Next review</th><th>Status</th><th>Actions</th></tr></thead><tbody id="assetRows"></tbody></table></div><div id="empty" class="empty" style="display:none">No matching equipment found.</div></section>
+ <section class="panel"><div class="panelhead"><div><h3>Recent inspection activity</h3><p>Latest recorded checks in this demo</p></div></div><div class="history" id="history"></div></section>
+ <footer>SafeTag Haryana • Competition demonstration prototype • Not an official safety certification system</footer>
+</main>
+<div class="modalback" id="modalback"><div class="modal"><h3 id="modalTitle">Add equipment</h3><form id="assetForm"><input type="hidden" id="editId"><div class="formgrid">
+<div class="field"><label>Asset ID</label><input id="assetId" required placeholder="e.g. ST005"></div>
+<div class="field"><label>Equipment type</label><select id="assetType"><option>Fire Extinguisher</option><option>Fire Alarm</option><option>Fire Hose Reel</option><option>Emergency Light</option></select></div>
+<div class="field"><label>Location / block</label><input id="location" required placeholder="e.g. Block B, Ground Floor"></div>
+<div class="field"><label>Last inspection date</label><input id="lastDate" type="date" required></div>
+<div class="field"><label>Next review date</label><input id="nextDate" type="date" required></div>
+<div class="field"><label>Record status</label><select id="assetStatus"><option>Working</option><option>Due Soon</option><option>Overdue</option></select></div>
+<div class="field full"><label>Notes</label><textarea id="notes" rows="2" placeholder="Optional record note"></textarea></div>
+</div><div class="modalfoot"><button type="button" class="plain" onclick="closeModal()">Cancel</button><button class="primary" type="submit">Save record</button></div></form></div></div>
+<script>
+const today = new Date(); today.setHours(0,0,0,0);
+const iso = d => {let x=new Date(d);return x.toISOString().slice(0,10)};
+const addDays = n => {let d=new Date(today);d.setDate(d.getDate()+n);return iso(d)};
+const seed = [
+ {id:"ST001",type:"Fire Extinguisher",loc:"Block A • Ground Floor",last:addDays(-18),next:addDays(42),status:"Working",notes:"ABC type • Demo record",history:[{date:addDays(-18),result:"Working",note:"Visual record updated; physical check by authorized staff must be confirmed separately."}]},
+ {id:"ST002",type:"Fire Extinguisher",loc:"Block A • First Floor",last:addDays(-35),next:addDays(12),status:"Due Soon",notes:"ABC type • Demo record",history:[{date:addDays(-35),result:"Working",note:"Sample inspection entry"}]},
+ {id:"ST003",type:"Fire Alarm",loc:"Admin Office • Reception",last:addDays(-75),next:addDays(-6),status:"Overdue",notes:"Panel zone 1 • Demo record",history:[{date:addDays(-75),result:"Review required",note:"Sample record; follow-up date passed"}]},
+ {id:"ST004",type:"Fire Hose Reel",loc:"Block B • Corridor",last:addDays(-9),next:addDays(75),status:"Working",notes:"Demo record",history:[{date:addDays(-9),result:"Working",note:"Sample inspection entry"}]},
+ {id:"ST005",type:"Emergency Light",loc:"Library • Exit Door",last:addDays(-50),next:addDays(21),status:"Due Soon",notes:"Demo record",history:[{date:addDays(-50),result:"Working",note:"Sample inspection entry"}]},
+ {id:"ST006",type:"Fire Extinguisher",loc:"Science Lab • Entry",last:addDays(-100),next:addDays(-14),status:"Overdue",notes:"CO₂ type • Demo record",history:[{date:addDays(-100),result:"Review required",note:"Sample record; authorized inspection needed"}]}
+];
+let assets = JSON.parse(localStorage.getItem("safetag_assets_v1")||"null") || seed;
+function persist(){localStorage.setItem("safetag_assets_v1",JSON.stringify(assets))}
+function fmt(s){if(!s)return "—";return new Date(s+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})}
+function getStatus(a){if(a.status==="Working" && a.next){let diff=(new Date(a.next+"T00:00:00")-today)/86400000;if(diff<0)return "Overdue";if(diff<=30)return "Due Soon"}return a.status}
+function render(){
+ let q=document.getElementById("search").value.toLowerCase(), sf=document.getElementById("statusFilter").value, tf=document.getElementById("typeFilter").value;
+ let filtered=assets.filter(a=>([a.id,a.type,a.loc].join(" ").toLowerCase().includes(q))&&(sf==="all"||getStatus(a)===sf)&&(tf==="all"||a.type===tf));
+ document.getElementById("total").textContent=assets.length;
+ document.getElementById("working").textContent=assets.filter(a=>getStatus(a)==="Working").length;
+ document.getElementById("due").textContent=assets.filter(a=>getStatus(a)==="Due Soon").length;
+ document.getElementById("overdue").textContent=assets.filter(a=>getStatus(a)==="Overdue").length;
+ document.getElementById("assetRows").innerHTML=filtered.map(a=>{let s=getStatus(a);return `<tr><td><div class="asset">${esc(a.id)}</div><div class="sub">${esc(a.type)}</div></td><td>${esc(a.loc)}</td><td>${fmt(a.last)}</td><td>${fmt(a.next)}</td><td><span class="pill ${s==="Working"?"working":s==="Due Soon"?"due":"overdue"}">${s}</span></td><td><button class="rowbtn secondary" onclick="inspect('${a.id}')">Inspect</button><button class="rowbtn plain" onclick="editAsset('${a.id}')">Edit</button><button class="rowbtn danger" onclick="removeAsset('${a.id}')">Delete</button></td></tr>`}).join("");
+ document.getElementById("empty").style.display=filtered.length?"none":"block";
+ let all=assets.flatMap(a=>(a.history||[]).map(h=>({...h,id:a.id,type:a.type,loc:a.loc}))).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
+ document.getElementById("history").innerHTML=all.length?all.map(h=>`<div class="historyitem"><span class="dot"></span><div><strong>${esc(h.id)} · ${esc(h.type)} — ${esc(h.result)}</strong><p>${fmt(h.date)} · ${esc(h.loc)} · ${esc(h.note||"Record updated")}</p></div></div>`).join(""):'<div class="empty">No inspection activity yet.</div>';
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openAdd(){document.getElementById("assetForm").reset();document.getElementById("editId").value="";document.getElementById("assetId").disabled=false;document.getElementById("modalTitle").textContent="Add equipment";document.getElementById("lastDate").value=iso(today);document.getElementById("nextDate").value=addDays(90);document.getElementById("modalback").classList.add("show")}
+function closeModal(){document.getElementById("modalback").classList.remove("show")}
+function editAsset(id){let a=assets.find(x=>x.id===id);if(!a)return;openAdd();document.getElementById("modalTitle").textContent="Edit equipment";document.getElementById("editId").value=id;document.getElementById("assetId").value=a.id;document.getElementById("assetId").disabled=true;document.getElementById("assetType").value=a.type;document.getElementById("location").value=a.loc;document.getElementById("lastDate").value=a.last;document.getElementById("nextDate").value=a.next;document.getElementById("assetStatus").value=a.status;document.getElementById("notes").value=a.notes||""}
+document.getElementById("assetForm").addEventListener("submit",e=>{e.preventDefault();let old=document.getElementById("editId").value,id=document.getElementById("assetId").value.trim().toUpperCase();if(!old&&assets.some(a=>a.id===id)){alert("This Asset ID already exists.");return}let data={id,type:document.getElementById("assetType").value,loc:document.getElementById("location").value.trim(),last:document.getElementById("lastDate").value,next:document.getElementById("nextDate").value,status:document.getElementById("assetStatus").value,notes:document.getElementById("notes").value.trim()};if(old){let a=assets.find(x=>x.id===old);Object.assign(a,data)}else{data.history=[];assets.unshift(data)}persist();closeModal();render()});
+function removeAsset(id){if(confirm("Delete "+id+" from this browser's demo register?")){assets=assets.filter(a=>a.id!==id);persist();render()}}
+function inspect(id){let a=assets.find(x=>x.id===id);if(!a)return;let result=prompt("Inspection record for "+id+"\nType result: Working / Review required / Not working","Working");if(!result)return;let note=prompt("Add a short note (record only):","Demo inspection entry");let date=iso(today);a.last=date;a.history=a.history||[];a.history.unshift({date,result,note:note||""});if(result.toLowerCase().includes("not working")||result.toLowerCase().includes("review"))a.status="Overdue";else a.status="Working";persist();render()}
+function exportCSV(){let rows=[["Asset ID","Equipment","Location","Last inspection","Next review","Status","Notes"],...assets.map(a=>[a.id,a.type,a.loc,a.last,a.next,getStatus(a),a.notes||""])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");let blob=new Blob([csv],{type:"text/csv"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="SafeTag_Haryana_Equipment_Register.csv";a.click();URL.revokeObjectURL(url)}
+function resetDemo(){if(confirm("Reset all browser demo records to the original six sample assets? Your changes will be lost.")){assets=seed.map(a=>({...a,history:a.history.map(h=>({...h}))}));persist();render()}}
+render();
+</script></body></html>
